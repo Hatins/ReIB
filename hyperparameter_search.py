@@ -365,7 +365,7 @@ def cleanup_trial_checkpoints(args, search_name, trial_number):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--n_trials', type=int, default=300)
+    parser.add_argument('--n_trials', type=int, default=100)
     parser.add_argument('--max_steps', type=int, default=60000)
     parser.add_argument('--eval_interval', type=int, default=600)
     parser.add_argument('--timeout', type=int, default=3600)

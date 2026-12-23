@@ -30,7 +30,7 @@ dino_version: "v3"
 dino_patch_size: 16
 dino_feat_type: "ori" # 'ori' or 'fea'
 ##############################
-# Baseline parameters for cityscapes (to be searched)
+# Values stored in the released Cityscapes ViT-B/16 checkpoint
 pos_inter_weight: 0.9829012962488451
 pos_intra_weight: 0.584126672340738
 neg_inter_weight: 0.9899766279358061

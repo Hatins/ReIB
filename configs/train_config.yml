@@ -5,7 +5,7 @@ azureml_logging: False
 submitting_to_aml: False
 entity: "haitian003-nanyang-technological-university-singapore"
 num_workers: 24
-max_steps: 60000
+max_steps: 100000
 num_neighbors: 7
 dataset_name: "cocostuff27"
 dir_dataset_name: ~
@@ -24,30 +24,33 @@ use_recalibrator: False
 project_name: "RecSeg" 
 batch_size: 32
 gpu_ids: "2"
-experiment_name: "v3S_16_ssim"
+experiment_name: "v3S_16_cosine"
 model_type: "vit_small"
 dino_version: "v3"
 dino_patch_size: 16
 dino_feat_type: "ori" # 'ori' or 'fea'
 ##############################
 
-pos_inter_weight: 0.3951
-pos_intra_weight: 0.4738
-neg_inter_weight: 0.6312
-neg_inter_shift: 0.3821
-pos_inter_shift: 0.4398
-pos_intra_shift: 0.7596
-recon_hidden_dim: 256
-soft_cluster_alpha: 2.0500
-stego_loss_weight: 0.5264
-recon_loss_weight: 0.2476
-recon_lr: 0.0022
-soft_cluster_lr: 0.0039
+# Values stored in the released COCO-Stuff ViT-S/16 checkpoint
+pos_inter_weight: 0.0467
+pos_intra_weight: 0.4082
+neg_inter_weight: 0.9357
+neg_inter_shift: 0.5026
+pos_inter_shift: 0.8874
+pos_intra_shift: 0.7009
+recon_hidden_dim: 384
+soft_cluster_alpha: 1.6517
+# Coefficients of the two losses. The ratio reported in the paper (about 3:1) is between the
+# weighted loss values (loss/stego_weighted : loss/recon_weighted), not between these coefficients.
+stego_loss_weight: 0.1797
+recon_loss_weight: 0.9208
+recon_lr: 0.0002
+soft_cluster_lr: 0.0001
 dim: 128
 
 # ===== SCON2新增：重建loss相关参数 =====
 recon_type: "shallow" # 'shallow' or 'deep'
-recon_loss_type: 'ssim' #['mse', 'cosine', 'relaxed_cosine', 'ssim']
+recon_loss_type: 'cosine' #['mse', 'cosine', 'relaxed_cosine', 'ssim']
 
 
 pretrained_weights: "../Pretrained_Models/dinov3_vits16_pretrain_lvd1689m-08c60483.pth"
@@ -97,7 +100,7 @@ reset_probe_steps: ~
 n_images: 5
 scalar_log_freq: 10
 checkpoint_freq: 50
-val_freq: 25
+val_freq: 50
 hist_freq: 100
 
 hydra:
