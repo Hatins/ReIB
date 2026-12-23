@@ -54,7 +54,7 @@ recon_loss_type: 'cosine' #['mse', 'cosine', 'relaxed_cosine', 'ssim']
 pretrained_weights: "../Pretrained_Models/dinov3_vitb16_pretrain_lvd1689m-73cec8be.pth"
 
 # pretrained_seg: 如果有potsdam的预训练权重可以在这里指定
-pretrained_seg: "/home/haitian003/__workbase__/UMSS/self_cons2/Pretrained_Models/for_recons/step=1848-mIoU=77.22.ckpt"
+pretrained_seg: "../Pretrained_Models/potsdam_phase1.ckpt"  # checkpoint of the first phase (see README)
 
 ##############################
 
